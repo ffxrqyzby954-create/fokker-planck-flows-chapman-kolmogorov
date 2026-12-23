@@ -1,0 +1,1023 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\co}{\preceq_{\mathrm{cx}}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\SSM}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\NWZ}{Nutz, Wang and Zhang\xspace}
+\newcommand{\sectiontitle}[1]{\section{#1}}
+\newcommand{\AW}{\mathcal{AW}_1}
+
+\newcommand{\Prob}{\mathcal P}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ex}{\operatorname{ext}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\rankone}{\Sigma\Sigma^{\mathsf T}}
+\microtypesetup{expansion=false}
+\hypersetup{pdftitle={Solution flows for linear Fokker-Planck equations without the Chapman-Kolmogorov property},pdfauthor={Zhouding Liu}}
+\title[Solution flows and the Chapman--Kolmogorov property]
+{Solution flows for linear Fokker--Planck equations\\
+without the Chapman--Kolmogorov property}
+\author{Zhouding Liu}
+\date{}
+\subjclass[2020]{Primary 60J60, 35Q84. Secondary 60H10, 60J25, 60G44}
+\keywords{Fokker--Planck equation, Chapman--Kolmogorov equations,
+solution flow, extremal solution, Markov selection, weak uniqueness}
+
+\begin{document}
+\begin{abstract}
+Rehmeier and R\"ockner asked whether every solution flow of a linear
+Fokker--Planck equation on all probability measures satisfies the
+Chapman--Kolmogorov equations. We give a negative answer. In a planar
+example with bounded continuous coefficients, restarting from the
+intermediate law and averaging the pointwise restarts give mutually
+singular measures. Every selected curve is extreme for its initial law.
+The same separation occurs for a driftless planar equation with
+a unit diffusion vector and an extremal flow jointly weakly continuous
+in time and initial law. We give sharp integral tests on the modulus of
+continuity of a unit diffusion vector. For H\"older coefficients the
+critical exponent is $1/2$ in the plane and $1$ in every higher
+dimension. A scalar example has defect arbitrarily close to one in
+total variation. We also show that the Chapman--Kolmogorov equations
+for the point kernels need not determine the selected solutions
+from general initial laws, even under extremality.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Two ways to restart a solution}\label{sec:intro}
+
+Suppose a particle starts at a point $x$ and has law $\nu$ at time $r$.
+We can continue the evolution from $\nu$. We can also start a new
+particle at each $y$ and average the resulting laws against $\nu(\dd y)$.
+For a linear equation both procedures give solutions from $\nu$.
+Must they give the same solution?
+
+This is the question of Rehmeier and R\"ockner \cite[the paragraph
+preceding Corollary~3.15]{RR}. We recall the precise conditions.
+Write $\Prob=\Prob(\R^d)$ with its weak topology. Let
+\[
+ L\varphi(x)=\tfrac12\sum_{i,j=1}^d a_{ij}(x)\partial_{ij}\varphi(x)
+                   +b(x)\cdot\nabla\varphi(x),\qquad a=\sigma\sigma^{\mathsf T},
+\]
+where $b$ and $\sigma$ are bounded and continuous. In the convention of \cite{RR}, the second-order coefficient is $a/2$. We use autonomous
+operators throughout. A solution from $\mu$ is a weakly continuous
+probability curve $(\nu_t)_{t\ge0}$ satisfying
+\begin{equation}\label{eq:weak}
+ \nu_t(\varphi)-\mu(\varphi)=\int_0^t\nu_s(L\varphi)\dd s
+ \qquad(\varphi\in C_c^2(\R^d)).
+\end{equation}
+Here $\mu(f)=\int f\dd\mu$. Write $\MM_L(\mu)$ for the convex set of
+such curves. The local integrability condition of \cite[Definition~3.1]{RR}
+is automatic.
+
+A time-homogeneous solution flow on all of $\Prob$ selects one curve
+$(F_t\mu)_{t\ge0}$ from each $\MM_L(\mu)$ and satisfies
+\begin{equation*}\tag{F}\label{eq:flow}
+ F_0\mu=\mu,\qquad F_{r+t}\mu=F_t(F_r\mu)
+       \qquad(\mu\in\Prob,\ r,t\ge0).
+\end{equation*}
+In the notation of \cite[Definition~3.1(a)(vi)]{RR} this gives
+$\mu^{s,\zeta}_u=F_{u-s}\zeta$ for every $0\le s\le u$ and
+$\zeta\in\Prob$. All our flows are jointly Borel. Put
+$K_t(x,\cdot)=F_t\delta_x$ and write $\mu K_t=\int K_t(y,\cdot)\,\mu(\dd y)$.
+The Chapman--Kolmogorov equations of \cite[Remark~2.7]{RR} are
+\begin{equation*}\tag{CK}\label{eq:ck}
+ K_{r+t}(x,\cdot)=K_r(x,\cdot)K_t\qquad(x\in\R^d,\ r,t\ge0).
+\end{equation*}
+Call the flow \emph{extremal} if $(F_t\mu)_{t\ge0}\in\ex\MM_L(\mu)$
+for every $\mu$. We use $d_{\TV}(\mu,\nu)=\sup_A|\mu(A)-\nu(A)|$,
+where $A$ ranges over Borel sets.
+
+\begin{theorem}\label{th:planar}
+There is an extremal solution flow on $\Prob(\R^2)$ for
+\begin{equation}\label{eq:plane}
+ L=\tfrac12\partial_{uu}+\big(1\wedge\sqrt{z_+}\big)\partial_z
+\end{equation}
+such that, for $x=(0,0)$, $D=\R\times\{0\}$ and every $0<h\le1$,
+\begin{equation}\label{eq:zeroone}
+ K_{1+h}(x,D)=0,\qquad \int K_h(y,D)\,K_1(x,\dd y)=1 .
+\end{equation}
+\end{theorem}
+
+Starting from $(u,0)$, the first coordinate $U$ moves as Brownian
+motion while the second coordinate $Z$ waits at zero for one unit of
+time. At time one the modulus of the characteristic function of $U$
+at frequency one has fallen from $1$ to $\ee^{-1/2}$. The flow uses
+this value to start the motion of $Z$. At each individual point of
+the intermediate distribution the same test on a fresh point mass
+gives $1$, so $Z$ waits a full unit again. Only the choice of solution
+depends on the law. The coefficients in \eqref{eq:plane} are fixed.
+
+For bounded continuous coefficients, Rehmeier \cite[Section~5]{R}
+constructed selections satisfying \eqref{eq:ck}. Theorem~\ref{th:planar}
+concerns the quantifier \emph{every} in the question of \cite{RR}.
+Sections~\ref{sec:unit}--\ref{sec:two} treat driftless equations.
+The scalar construction in Section~\ref{sec:scalar} also gives the
+second coordinate of the continuous planar example in
+Theorem~\ref{th:two}. Section~\ref{sec:mix} examines the additional
+identity
+\begin{equation*}\tag{M}\label{eq:mix}
+ F_t\mu=\mu K_t\qquad(t\ge0,\ \mu\in\Prob).
+\end{equation*}
+It is needed to extend the Markov family from points to the
+\emph{prescribed} family for arbitrary initial distributions.
+
+For driftless equations driven by one Brownian motion, the distinction
+between two and three state coordinates has a simple source. In the
+plane, one coordinate with nonzero volatility supplies a Brownian
+motion after a change of time. The remaining scalar equation is
+governed by the one-dimensional uniqueness test. In three dimensions
+the remaining two coordinates can move tangentially to circles.
+Their squared radius then solves an ordinary differential equation,
+and separation of variables gives a different integral test.
+
+\section{Switching between two selections}\label{sec:switch}
+
+Let $P$ and $Q$ be two jointly Borel Markov transition semigroups for
+the same $L$. We mean that $\mu P_\cdot$ and $\mu Q_\cdot$ solve
+\eqref{eq:weak} for every $\mu$. We first record how to switch at a
+time chosen from the initial law.
+
+\begin{lemma}\label{lem:switch}
+Let $\tau:\Prob\to[0,\infty]$ be Borel. Suppose that
+\begin{equation}\label{eq:time}
+ \tau(\mu P_s)=\tau(\mu)-s\quad(0\le s<\tau(\mu)),\qquad
+ \tau(\mu P_{\tau(\mu)})=0\quad(\tau(\mu)<\infty)
+\end{equation}
+and that $\{\tau=0\}$ is invariant under $Q$. Then
+\begin{equation}\label{eq:switch}
+ F_t\mu=
+ \begin{cases}
+  \mu P_t,&t\le\tau(\mu),\\
+  (\mu P_{\tau(\mu)})Q_{t-\tau(\mu)},&t>\tau(\mu)
+ \end{cases}
+\end{equation}
+is a solution flow. If both input curves are extreme for every
+initial law on every finite interval, the same holds for $F$.
+If $\tau$ is continuous into $[0,\infty]$ and both input maps
+$(t,\mu)\mapsto\mu P_t,\mu Q_t$ are jointly weakly continuous, so is $F$.
+\end{lemma}
+
+\begin{proof}
+Splitting the integral in \eqref{eq:weak} at $\tau(\mu)$ gives the
+equation. At time $s<\tau(\mu)$, the remaining time under $P$ is
+$\tau(\mu)-s$. At and after the switch it is zero. Thus both sides
+of \eqref{eq:flow} use the same semigroups for the same durations.
+For a convex decomposition on $[0,T]$, restrict first to
+$[0,T\wedge\tau(\mu)]$. Extremality gives equality there, in particular
+a common law at the switch if it occurs before $T$. Extremality for $Q$
+from that law gives equality on the rest of the interval. This also
+gives extremality on the half-line. For continuity, use
+$u=t\wedge\tau(\mu)$ and write $F_t\mu=(\mu P_u)Q_{t-u}$.
+\end{proof}
+
+\subsection{A Brownian coordinate on the set of waiting points}
+On $\R\times\R^k$ write $D=\R\times\{0\}$. Suppose that under $P$
+no point off $D$ enters $D$, and that from $(u,0)$ the law at time
+$t$ is $N(u,t)\otimes\delta_0$. Suppose also that $Q_t(y,D)=0$
+for every $t>0$ and every $y$. For $T>0$ put
+\begin{equation}\label{eq:fourier}
+ m(\mu)=\left|\int_D\ee^{\ii u}\,\mu(\dd u,\dd z)\right|,\qquad
+ \tau(\mu)=\big[T+2\log m(\mu)\big]_+,
+ \qquad \tau(\mu)=0\ \text{if }m(\mu)=0 .
+\end{equation}
+This is a Borel function of the entire initial law. No normalization
+of its restriction to $D$ is necessary. The Gaussian characteristic
+function gives, for \emph{every} probability measure,
+\begin{equation}\label{eq:decay}
+ m(\mu P_s)=\ee^{-s/2}m(\mu),\qquad m(\mu Q_s)=0\quad(s>0).
+\end{equation}
+In particular, $\tau(\mu P_s)=(\tau(\mu)-s)_+$, including when
+$\mu$ charges both $D$ and its complement. Lemma~\ref{lem:switch}
+applies. From $x\in D$ the law at time $T$ is supported on $D$ and
+has remaining wait zero. But $\tau(\delta_y)=T$ for each $y\in D$.
+Consequently, for every $0<h\le T$,
+\begin{equation}\label{eq:max}
+ K_{T+h}(x,D)=0,\qquad (K_T(x,\cdot)K_h)(D)=1.
+\end{equation}
+
+\subsection{Proof of Theorem~\ref{th:planar}}
+For $z\ge0$ let
+\[
+ H(z)=\int_0^z\frac{\dd v}{1\wedge\sqrt v}
+     =\begin{cases}2\sqrt z,&0\le z\le1,\\1+z,&z\ge1.\end{cases}
+\]
+For $z>0$ both semigroups move $z$ to $H^{-1}(H(z)+t)$ and for
+$z<0$ both keep $z$ fixed. From zero, $P$ keeps $z$ at zero and $Q$
+moves it to $H^{-1}(t)$. In both cases the first coordinate is
+$u+W_t$ for a real Brownian motion. These formulas give semigroups
+by addition in the $H$ coordinate, and It\^o's formula gives
+\eqref{eq:weak}. Equations \eqref{eq:fourier}--\eqref{eq:max} with
+$T=1$ prove the assertion about the kernels.
+
+We give the extremality argument since the initial law need not be
+a point mass. On any finite interval the superposition principle
+\cite[Theorem~2.5]{T} lifts each solution of \eqref{eq:weak} to a
+continuous martingale-problem solution. We will use this fact throughout.
+The hypotheses hold by boundedness of the coefficients. By localization
+with coordinate and quadratic tests, $U-U_0$ is Brownian and
+$Z_t=Z_0+\int_0^t(1\wedge\sqrt{(Z_s)_+})\dd s$. Off zero the evolution
+of $Z$ is forced. From zero it can wait and then follow $H^{-1}$.
+Under any lift from $\mu$, the mass on $D$ is nonincreasing and
+lies between $0$ and $\mu(D)$.
+
+For $P$ this mass equals the upper bound at every time. For $Q$
+it equals the lower bound at each positive time. In a proper convex
+decomposition either equality passes to both components. Applying
+the equality at countably many dense times forces, respectively,
+permanent waiting on the interval or immediate departure for almost
+every path starting on $D$. In each case $Z$ is determined by $Z_0$,
+and the Brownian increments are independent of the initial pair.
+Both components therefore have the prescribed law. Lemma~\ref{lem:switch}
+finishes the proof. \hfill$\square$
+
+\section{A unit diffusion vector and a sharp modulus}\label{sec:unit}
+
+A modulus $\omega$ is continuous, nondecreasing and subadditive on
+$[0,\infty)$, with $\omega(0)=0$ and $\omega(r)>0$ for $r>0$. Write
+\[
+ [f]_\omega=\sup_{x\ne y}\frac{|f(x)-f(y)|}{\omega(|x-y|)},\qquad
+ \|f\|_\omega=\|f\|_\infty+[f]_\omega,\qquad
+ J(\omega)=\int_0^1\frac{r\dd r}{\omega(r)^2}.
+\]
+For a vector field $\Sigma$ set
+$L_\Sigma\varphi=\tfrac12\operatorname{tr}(\rankone D^2\varphi)$.
+Thus there is one real driving Brownian motion.
+
+\begin{theorem}\label{th:unit}
+If $J(\omega)<\infty$, then for every unit vector $e\in\R^3$ and
+$\eps>0$ there is a field $\Sigma:\R^3\to\R^3$ with
+\begin{equation}\label{eq:near}
+ |\Sigma(x)|=1\quad\text{for all }x,\qquad \|\Sigma-e\|_\omega<\eps
+\end{equation}
+such that $L_\Sigma$ admits an extremal solution flow satisfying
+\eqref{eq:max} for all $x$ on the line $D=\R e$, with the flow
+chosen for each prescribed $T>0$.
+If $J(\omega)=\infty$, every solution flow for a bounded driftless
+diffusion with $\omega$-continuous diffusion coefficient in any finite
+dimension satisfies \eqref{eq:mix} and hence \eqref{eq:ck}.
+\end{theorem}
+
+The regularity condition is on $\Sigma$, the diffusion coefficient in the SDE.
+The example has a covariance of rank one and trace one everywhere.
+The integral test, the completion to a unit vector and the angular
+entrance argument come from \cite[Section~3.1]{Liu}. See also
+\cite{CR} for the tangential diffusion. The construction in
+\cite[Section~3.1.2]{Liu} modifies the coefficient near the centre
+to force entrance. Here we retain the solution that stays at the
+centre. The coordinate completing the vector to unit length supplies
+the Brownian motion in \eqref{eq:decay}.
+
+\subsection{The field and its radial equation}
+Rotate coordinates so that $e=(1,0,0)$ and write $x=(u,z)$,
+$z\in\R^2$. Let $J_0$ be rotation through $\pi/2$ and put
+\begin{equation}\label{eq:field}
+ \begin{aligned}
+  \beta(r)&=\lambda\omega(r\wedge1),&
+  c(r)&=\sqrt{1-\beta(r)^2},\\
+  V(z)&=\beta(|z|)J_0z/|z|\quad(z\ne0),&
+  V(0)&=0,\qquad \Sigma(u,z)=(c(|z|),V(z)).
+ \end{aligned}
+\end{equation}
+Take $\lambda>0$ small enough that $\|\beta\|_\infty\le1/2$.
+For $0<r=|z|\le |z'|$ and $d=|z-z'|>0$, subadditivity gives
+\[
+ |V(z)-V(z')|\le\lambda\omega(d)+2\beta(r)\min(1,d/r)
+ \le 5\lambda\omega(d).
+\]
+Indeed $\omega(r)\le\lceil r/d\rceil\omega(d)$ when $r>d$.
+The case $z=0$ is immediate. The scalar completion is Lipschitz
+as a function of $V$ on $|V|\le1/2$, so \eqref{eq:near} follows by
+decreasing $\lambda$.
+
+Define $A$ and its inverse $R$ by
+\begin{equation}\label{eq:rad}
+ A(r)=\int_0^r\frac{2v\dd v}{\beta(v)^2},\qquad R=A^{-1}.
+\end{equation}
+Finiteness of $J(\omega)$ makes $A$ finite at each $r$, and
+$A(r)\to\infty$ as $r\to\infty$. Every martingale-problem solution
+can be written
+\begin{equation}\label{eq:driven}
+ \dd U_t=c(|Z_t|)\dd W_t,\qquad \dd Z_t=V(Z_t)\dd W_t .
+\end{equation}
+Indeed for $X=(U,Z)$ the bracket density of the local martingale
+$X-X_0$ is $\Sigma(X)\Sigma(X)^{\mathsf T}$. The integral $W=\int\Sigma(X)^{\mathsf T}\dd X$
+has bracket $t$, and the residual after subtracting $\int\Sigma(X)\dd W$
+from $X-X_0$ has zero bracket. Orthogonality gives
+\begin{equation}\label{eq:ode}
+ |Z_t|^2=|Z_0|^2+\int_0^t\beta(|Z_s|)^2\dd s .
+\end{equation}
+For $r_0=|Z_0|>0$ this forces $|Z_t|=R(A(r_0)+t)$. From zero every
+path waits at zero up to some $w\in[0,\infty]$ and then has radius
+$R(t-w)$ for $t>w$. This follows by separation on the positive
+interval and continuity at its left endpoint. In particular there
+is no return to $D$.
+
+\subsection{Two choices on the axis}
+\begin{lemma}\label{lem:entrance}
+From any point off $D$ the law in \eqref{eq:driven} is unique.
+From a point of $D$ each of the prescriptions $w=\infty$ and $w=0$
+determines a unique weak law. They define Markov semigroups $P$
+and $Q$, respectively. Both give extreme curves on each finite
+interval for all initial laws. The map $(t,x)\mapsto Q_t(x,\cdot)$
+is weakly continuous.
+\end{lemma}
+
+\begin{proof}
+Permanent waiting gives $(u+W,0)$. With positive radius $r_t$,
+write $Z_t=r_t(\cos\theta_t,\sin\theta_t)$. On every interval
+$[a,t]$ of positive radii, It\^o's formula in local angle coordinates
+gives, modulo $2\pi$,
+\begin{equation}\label{eq:angular}
+ \theta_t=\theta_a+\int_a^t q_s\dd W_s,\qquad
+ q_s=\beta(r_s)/r_s,\qquad
+ \int_a^t q_s^2\dd s=\log\frac{r_t^2}{r_a^2}.
+\end{equation}
+Conversely, these formulas solve the planar equation since
+$r'_s=r_sq_s^2/2$ cancels the radial It\^o correction. They determine
+the law off $D$ by taking $a=0$.
+
+For immediate departure let $r_t=R(t)$. Fix $t>0$. Since the
+increments after $a$ are independent of the past, for each
+nonzero integer $n$,
+\[
+ \left|\E\ee^{\ii n\theta_t}\right|
+ \le\exp\left(-\tfrac12 n^2\int_a^t q_s^2\dd s\right)
+ =\left(\frac{r_a}{r_t}\right)^{n^2}\longrightarrow0
+ \qquad(a\downarrow0).
+\]
+Thus every positive-time angle is uniform. For $0<a<t$, conditional
+on the whole Brownian increment process after $a$, the angle $\theta_t$
+is a translate of the independent uniform $\theta_a$. Hence $\theta_t$
+is independent of this process. Taking $a\downarrow0$ along a sequence
+shows independence of the whole Brownian path, by continuity at zero.
+One angle together with $W$ determines all angles by \eqref{eq:angular},
+as well as $U_t=u+\int_0^t c(r_s)\dd W_s$. This proves uniqueness
+of the joint law.
+
+For existence take a uniform $\Theta$ independent of $W$ and define
+$\theta_t=\Theta+\int_1^t q_s\dd W_s$ modulo $2\pi$ for $t>0$, using
+the signed integral for $t<1$. For $a>0$ the past of $(W,\theta)$
+up to $a$ is generated by the Brownian past and $\theta_a$.
+Conditionally on $W$ this last angle is uniform. Future Brownian
+increments are therefore independent of that past. Use the natural
+filtration of $(W,U,Z)$, with the given deterministic start. Since
+$r_a\to0$ and $V$ is bounded, the integral equation on $[a,t]$
+extends to zero by the It\^o isometry. This constructs the entrance
+without anticipating the Brownian motion.
+
+The formulas give Borel transition kernels. For example, under
+immediate departure from $D$, $U_t$ is Gaussian with variance
+$\int_0^t c(R(s))^2\dd s$ and mean $u$, independently of the uniform
+angle. Away from $D$ the two stochastic integrals at time $t$ are
+jointly Gaussian with deterministic integrands. Restarting at positive
+radius uses fresh increments, and permanent waiting has the Brownian
+semigroup. These observations give both semigroup laws.
+
+For clarity, let $x_j\to x$. The laws under $Q$ are tight on every
+bounded time interval by the fourth-moment increment estimate
+$\E|X_t-X_s|^4\le C|t-s|^2$. Every limit solves the martingale problem
+by bounded continuity of the coefficients, testing against bounded
+continuous functions of the past. Its radius is $R(A(|z|)+t)$ by
+continuity of \eqref{eq:rad}, also for $z=0$. Uniqueness just proved
+identifies the limit. Evaluation at convergent times gives the claimed
+joint continuity.
+
+Finally the mass on $D$ at every positive time is $\mu(D)$ under
+$P$ and zero under $Q$. Equation \eqref{eq:ode} confines the mass of
+every competing solution to this interval. In a convex decomposition,
+lift the components by superposition and use the equality at dense
+times as in Section~\ref{sec:switch}. Conditioning on the initial
+point preserves the martingale problem, as is seen by multiplying
+its tests by bounded functions of $X_0$ and using countable determining
+tests. The conditional laws are now forced by the two prescriptions
+above. This proves extremality for arbitrary $\mu$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{th:unit}}
+Use Lemma~\ref{lem:entrance} in \eqref{eq:fourier}--\eqref{eq:max}.
+In fact, from $x\in D$ the two measures in \eqref{eq:max} have
+respective radii $R(h)$ and zero.
+
+For the converse, let $\sigma$ be a bounded matrix field with
+$[\sigma]_\omega<\infty$ in Hilbert--Schmidt norm. For two solutions
+on the same Brownian motion with the same initial point put
+$v(t)=\E|X_t-Y_t|^2$ and $g(u)=\omega(\sqrt u)^2$. For a nonnegative
+integrable $B$ of mean $m>0$, splitting at $m$ and using subadditivity
+gives
+\[
+ \E g(B)\le g(m)+4g(m)\E[B\ind_{\{B>m\}}]/m\le5g(m).
+\]
+The bound holds also at $m=0$. The isometry gives
+$v(t)\le5[\sigma]_\omega^2\int_0^t g(v(s))\dd s$. Since
+$\int_0^1\dd u/g(u)=2J(\omega)=\infty$, the integral comparison
+lemma of Osgood yields $v=0$. Equivalently, add $\eta>0$ to the
+right-hand side and integrate its derivative divided by $g$ of that
+side before letting $\eta\downarrow0$. Pathwise uniqueness implies
+uniqueness in law \cite{YW}. Superposition and conditioning on the
+initial point then force \eqref{eq:mix} for every flow. \hfill$\square$
+
+For example, the negative conclusion holds for each H\"older exponent
+$0<\alpha<1$ and even for moduli behaving like
+$r(\log(1/r))^\gamma$ at zero when $\gamma>1/2$.
+
+\section{A jointly continuous flow on the line}\label{sec:scalar}
+
+The restriction of a measure to $D$ in \eqref{eq:fourier} need not
+depend continuously on the measure. We now use a continuous test
+instead. The order of the two evolutions will be reversed. Motion
+through zero is allowed first, and absorption at zero takes effect
+later.
+
+\begin{theorem}\label{th:scalar}
+Let $I(\omega)=\int_0^1\omega(r)^{-2}\dd r$. If $I(\omega)<\infty$,
+there is a bounded scalar coefficient $\sigma$ with
+$[\sigma]_\omega\le1$ for which the equation with generator
+$L=\tfrac12\sigma^2\partial_{xx}$ has the following property.
+For every $0<\eps<1$ there is an extremal solution flow, jointly
+weakly continuous in $(t,\mu)$ on $[0,\infty)\times\Prob(\R)$,
+and there are $r,h>0$ such that
+\begin{equation}\label{eq:nearly}
+ d_{\TV}\big(K_{r+h}(0,\cdot),K_r(0,\cdot)K_h\big)>1-\eps .
+\end{equation}
+If $I(\omega)=\infty$, every solution flow for every such scalar
+coefficient satisfies \eqref{eq:mix}.
+\end{theorem}
+
+The positive assertion is the one-dimensional pathwise uniqueness
+criterion of Yamada and Watanabe \cite{YW}, followed by superposition
+and disintegration as above. For the construction fix $I(\omega)<\infty$
+and set
+\begin{equation}\label{eq:sigma}
+ E=\{0\}\cup\big(\R\setminus(-1,1)\big),\qquad
+ \sigma(x)=\omega\big(\dist(x,E)\big).
+\end{equation}
+The modulus bound follows from subadditivity. For instance, one may
+take $\omega(r)=r^\alpha$ with $0<\alpha<1/2$.
+
+\subsection{Passage and absorption}
+We give the details of the Brownian time change, including continuity
+at the three zeros in $[-1,1]$. For the general theory of scalar
+equations without drift see Engelbert and Schmidt \cite{ES}.
+
+\begin{lemma}\label{lem:natural}
+For \eqref{eq:sigma} let $P$ impose zero Lebesgue time at the point
+$0$, and let $Q$ impose absorption at the first hit of $0$, including
+a hit at time zero. Each prescription gives a unique law from each
+point, with $-1$ and $1$ absorbing and every point outside $[-1,1]$
+fixed. The resulting semigroups are jointly weakly continuous in
+time and initial law and give extreme curves on all finite intervals.
+Moreover,
+\begin{equation}\label{eq:atomfree}
+ P_t(x,\{0\})=0\qquad(x\in\R,\ t>0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+A martingale-problem solution is a continuous local martingale
+with bracket $\int_0^t\sigma^2(X_s)\dd s$. It is constant on any
+interval spent in the open exterior of $[-1,1]$, by the Brownian
+representation of a continuous local martingale. Continuity thus
+precludes exit from the closed interval. A solution started inside
+is a bounded martingale, so either endpoint, once reached, is absorbing.
+
+For $P$ start $B^x=x+B$ in $(-1,1)$ and let $\rho$ be its first
+exit time. Put $k(y)=\sigma(y)^{-2}$ on $(-1,1)\setminus\{0\}$ and
+$k=0$ elsewhere. By $I(\omega)<\infty$, $k\in L^1(\R)$. The clock
+\[
+ C_x(v)=\int_0^{v\wedge\rho} k(B^x_s)\dd s
+       =\int_{-1}^1 k(y)\,\ell^{\,y-x}_{v\wedge\rho}(B)\dd y
+\]
+is finite up to and including $\rho$, by joint continuity of
+Brownian local time $\ell$ and finiteness of $\rho$. It is strictly
+increasing up to $\rho$ with derivative at least $\|\sigma\|_\infty^{-2}$
+almost everywhere there. Let $D_x$ be its inverse stopped at $\rho$
+after time $C_x(\rho)$. Then $X_t=B^x_{D_x(t)}$ is a stopped
+time-changed martingale. Change of variables gives
+\[
+ \int_0^t\ind_{\{0\}}(X_s)\dd s=0,\qquad
+ D_x(t)=\int_0^t\sigma^2(X_s)\dd s.
+\]
+Indeed the clock assigns zero mass to Brownian times at zero.
+For $Q$ stop the same construction also at the first Brownian hit of
+zero, keeping an initial zero fixed.
+
+Conversely represent a solution by Brownian motion at its bracket,
+extending the Brownian motion if necessary. Up to exit, substitution
+of the bracket into the clock gives
+\[
+ \int_0^{\langle X\rangle_t}k(B^x_v)\dd v
+       =\int_0^t\ind_{\{X_s\ne0\}}\dd s
+\]
+before a boundary hit. This is $t$ for the first prescription and
+up to the first hit of zero for the second. Inversion gives the laws
+just constructed. The clocks end at finite physical times almost
+surely, since their total values up to the Brownian stopping times
+are finite. Uniqueness under the two prescriptions, which are
+preserved by conditioning at deterministic times, gives the semigroup
+laws.
+
+For joint continuity couple starts $x_j\to x$ by the same $B$.
+For interior starts the Brownian exit times converge almost surely.
+Before exit the path stays inside on compact subintervals, and just
+after exit Brownian motion crosses the endpoint immediately. The same
+argument gives convergence to zero of the exit times as a starting
+point approaches an absorbing endpoint. For $Q$ use the intervals
+$(-1,0)$ and $(0,1)$ separately. The local time formula and
+$k\in L^1$ now give uniform convergence of the stopped clocks on
+compact intervals and convergence of their terminal values. Their
+stopped inverses converge at every convergent sequence of times,
+by strict increase before stopping and convergence of the stopping
+times. This includes a limiting interval of duration zero. Continuity
+of $B$ gives the assertion for point starts. Coupling convergent
+initial laws by almost surely convergent initial points independently
+of $B$ gives the assertion for arbitrary starts.
+
+For $P$, the integral of the marginal mass at zero over the interval
+vanishes. This property passes to both terms of a convex decomposition.
+Their superposition laws then spend zero time at zero almost surely.
+For $Q$, every solution from $\mu$ has the same law up to the first
+hit $H_0$ of zero, by the stopped time change. Thus
+\[
+ \nu_t(\{0\})\le\Pp_\mu(H_0\le t)=(\mu Q_t)(\{0\}).
+\]
+Equality passes to both terms of a decomposition of $\mu Q_\cdot$.
+At countably many dense times it forces absorption after the first
+hit, by continuity. Uniqueness under each prescription proves
+extremality.
+
+To pass from zero occupation to \eqref{eq:atomfree} at every fixed
+time, fix $t>0$ and $x\in(-1,1)$. Start two independent $P$ processes
+at $x$ and $y\in(-1,1)$, and let $M$ be their first meeting time.
+After meeting we may let the second process follow the first. The
+pasted process is still a martingale with the prescribed bracket
+and zero occupation at zero, so its law is unchanged. Before pasting,
+the difference minus its initial value is a continuous martingale
+with bracket at $t$ at least $A^x_t=\int_0^t\sigma^2(X^x_s)\dd s$,
+by independence. This lower bound is strictly positive almost surely.
+Representing the difference by Brownian motion at its bracket gives,
+for $y\ne x$, $a>0$ and a standard Brownian motion $B$,
+\[
+ d_{\TV}(P_t(x,\cdot),P_t(y,\cdot))\le\Pp(M>t)
+ \le \Pp(A^x_t<a)+\Pp\Big(\sup_{0\le v\le a}B_v<|x-y|\Big).
+\]
+Let $y\to x$ and then $a\downarrow0$. Thus $P_t(x,\{0\})$ is
+continuous in the interior. By zero occupation, for almost every
+$s>0$ it vanishes simultaneously at every rational interior start,
+hence everywhere by continuity and the fixed exterior states.
+For any $t>0$ choose such an $s\in(0,t)$ and use $P_t=P_{t-s}P_s$.
+\end{proof}
+
+\subsection{A continuous choice of the switching time}
+Let $f(x)=(1-x^2)_+$ and write $m_f(\mu)=\mu(f)$. For $S=P,Q$,
+\begin{equation}\label{eq:loss}
+ m_f(\mu S_t)=m_f(\mu)-\int_0^t(\mu S_s)(\sigma^2)\dd s.
+\end{equation}
+Indeed the identity follows from the square of the bounded martingale
+for starts in $[-1,1]$ and from constancy outside. This avoids any
+smoothness requirement on $f$ at the endpoints. For $P$ the left
+side tends to zero by finite-time absorption at the endpoints. It
+decreases strictly on every time interval starting with positive
+value. A particle then has positive probability to start that
+interval in $(-1,1)$, where continuity and zero occupation at zero
+give strictly positive integrated variance before the interval ends.
+
+Let $G:\Prob(\R)\to[0,1]$ be continuous and invariant under both
+semigroups. Besides $G=1$ we will use a second such function in
+Section~\ref{sec:mix}. For $0<\theta<1$ set
+\begin{equation}\label{eq:threshold}
+ \tau(\mu)=\inf\{t\ge0:G(\mu)m_f(\mu P_t)\le\theta\}.
+\end{equation}
+This time is finite and continuous. If $\tau(\mu)>0$, times just
+below and above it give strict inequalities in opposite directions.
+They persist under weak perturbations of $\mu$ by
+Lemma~\ref{lem:natural}. If $\tau(\mu)=0$, the strict upper bound
+at every positive time proves continuity there as well. Invariance
+of $G$ and the semigroup law for $P$ give \eqref{eq:time}. By
+\eqref{eq:loss} the zero set of $\tau$ is invariant under $Q$.
+Lemma~\ref{lem:switch} now gives a jointly continuous extremal flow
+for each such $G$ and $\theta$.
+
+\subsection{The size of the defect}
+Take $G=1$ and $1-\eps^2<\theta<1$. From $\delta_0$ the switching
+time $a=\tau(\delta_0)$ is positive and
+$\nu=\delta_0P_a$ satisfies
+\begin{equation}\label{eq:second}
+ \int x^2\,\nu(\dd x)=1-\theta .
+\end{equation}
+From $x\in[-1,1]$, under $Q$ the probability of eventual absorption
+at zero is $1-|x|$, by optional stopping on the half-interval
+containing $x$. Hence
+\[
+ \lim_{r\to\infty}K_r(0,\{0\})
+   =1-\int |x|\,\nu(\dd x)\ge1-\sqrt{1-\theta}>1-\eps .
+\]
+Fix $r>a$ with $K_r(0,\{0\})>1-\eps$. For any $0<h<a$,
+\eqref{eq:atomfree} gives $K_h(0,\{0\})=0$. With $\eta=K_r(0,\cdot)$,
+\[
+ K_{r+h}(0,\cdot)-K_r(0,\cdot)K_h
+       =\int\big[Q_h(x,\cdot)-K_h(x,\cdot)\big]\,\eta(\dd x).
+\]
+At $\{0\}$ the integrand equals one for $x=0$. It is nonnegative
+everywhere else because absorption maximizes the mass at zero among
+all solutions from $x$, by Lemma~\ref{lem:natural}. This proves
+\eqref{eq:nearly}. \hfill$\square$
+
+\section{The threshold for planar unit vector fields}\label{sec:two}
+
+For a unit vector field the two-dimensional case has a different
+threshold from dimension three. One coordinate can serve locally
+as the Brownian driver after a change of time. This leaves just one
+coordinate to be determined.
+
+\begin{theorem}\label{th:two}
+If $I(\omega)=\infty$, every flow for $L_\Sigma$ satisfies
+\eqref{eq:mix} whenever $\Sigma:\R^2\to\R^2$ has unit length and
+$[\Sigma]_\omega<\infty$. If $I(\omega)<\infty$, then for any
+unit $e\in\R^2$ and $\eps>0$ there is a unit vector field
+$\Sigma$ with $\|\Sigma-e\|_\omega<\eps$
+and a jointly weakly continuous extremal solution flow for which
+\[
+ d_{\TV}\big(K_{1+h}(0,\cdot),K_1(0,\cdot)K_h\big)=1
+ \qquad(0<h\le1).
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose first that $I(\omega)=\infty$. About each starting point
+choose a ball and rotate coordinates so that $\Sigma=(c,v)$ with
+$c\ge1/2$ on the ball. The radius can be chosen uniformly by the
+modulus bound. Up to first exit, change time by the bracket of the
+first coordinate $U$. In the new time $s$ the equations are
+\begin{equation}\label{eq:timechange}
+ \widehat U_s=u+B_s,\qquad
+ \dd\widehat Z_s=q(\widehat U_s,\widehat Z_s)\dd B_s,\qquad
+ q=v/(c\vee\tfrac12).
+\end{equation}
+Indeed $\dd Z=(v/c)\dd U$ before exit. Use the displayed definition
+of $q$ on the whole rotated plane. It is bounded with finite
+$\omega$-seminorm. With a common driver $B$ the first coordinates
+agree. The one-dimensional Yamada--Watanabe estimate applies to the
+second coordinates since the modulus in $z$ is uniform in $u$.
+Explicitly, for a constant $C\ge1$ bounding $[q]_\omega$, choose
+$1=a_0>a_1>\cdots\downarrow0$ so that
+$\int_{a_n}^{a_{n-1}}(C\omega(r))^{-2}\dd r=n$. Take continuous probability
+densities $\psi_n$ supported inside these intervals and bounded by
+$2/(n C^2\omega^2)$. Apply It\^o's formula to
+$\int_0^{|x|}\int_0^y\psi_n(z)\dd z\dd y$ at the difference of
+the two second coordinates. Its expectation at time $s$ is at most
+$s/n$. The test functions converge to $|x|$, so Fatou's lemma
+gives equality of the coordinates.
+
+Thus \eqref{eq:timechange} has a unique weak law by \cite{YW}
+and weak existence for bounded continuous coefficients. This also
+determines the stopped law, since a stopped solution can be continued
+at exit by the global weak solution. This continuation is measurable
+in the exit point by uniqueness and the Borel graph of the martingale
+problem. The inverse time change before exit is $\int_0^s c(\widehat U_v,\widehat Z_v)^{-2}\dd v$. Hence the
+original law is unique up to exit. Conditioning successively at exits
+from balls of the same radius centred at the current point gives
+global uniqueness. The exit times cannot accumulate on a bounded
+time interval by uniform continuity of each path. Superposition gives
+\eqref{eq:mix}.
+
+Now assume $I(\omega)<\infty$. In coordinates with $e=(1,0)$ put
+\[
+ v(z)=\lambda\sigma(z),\qquad c(z)=\sqrt{1-v(z)^2},\qquad
+ \Sigma(u,z)=(c(z),v(z)),
+\]
+where $\sigma$ is \eqref{eq:sigma}. Choose $\lambda>0$ so small that
+$\|\Sigma-e\|_\omega<\eps$ and $\delta=\|v\|_\infty^2<\ee^{-1/2}$.
+Consider $\dd U=c(Z)\dd W$, $\dd Z=v(Z)\dd W$, with the same
+Brownian motion. Denote by $P$ the evolution absorbing $Z$ at zero
+and by $Q$ the one allowing passage with zero occupation at zero.
+Thus $P$ and $Q$ occur in the reverse order to
+Lemma~\ref{lem:natural}, with scalar time multiplied by $\lambda^2$.
+
+We verify that the scalar prescriptions determine the pair. For $P$
+let $H$ be the first hit of $E$ in \eqref{eq:sigma}, and for $Q$
+let $H$ be the first hit of $\R\setminus(-1,1)$. Up to $H$ the
+driver is recovered by
+\[
+ W_{t\wedge H}=\int_0^{t\wedge H}
+       \frac{\ind_{\{v(Z_s)>0\}}}{v(Z_s)}\dd Z_s,
+\]
+with the ratio set to zero at a zero of $v$. Indeed,
+$\int_0^{t\wedge H}\ind_{\{v(Z_s)=0\}}\dd s=0$ under either
+prescription. The integral is determined in law by $Z$. To see
+this, replace the ratio by $v/(v^2+1/n)$, use left sums, and then
+pass to the limit by the isometry and dominated convergence against
+$\dd\langle Z\rangle_s=v(Z_s)^2\dd s$. Conversely the integral
+for a prescribed scalar law has bracket $t\wedge H$. Appending
+independent Brownian increments gives a Brownian driver by
+L\'evy's characterization, and integration against $v(Z)$ recovers
+$Z-Z_0$. The integral against $c(Z)$ then defines $U-U_0$. In any solution the increments after $H$
+are independent of the stopped past and $Z$ is fixed thereafter.
+This proves existence and uniqueness for each prescription.
+Conditioning gives the two semigroup laws. Extremality follows as
+in Lemma~\ref{lem:natural} since its occupation and hitting tests
+involve only $Z$. Joint continuity follows by tightness and passage
+to the martingale problem as in Lemma~\ref{lem:entrance}. The scalar
+marginals in any limit are fixed by Lemma~\ref{lem:natural}, so
+they enforce the same occupation or absorption test in the limit.
+This argument also gives continuity for varying initial laws by
+integration of the point kernels.
+
+To make the switch continuous, use the unrestricted Fourier coefficient
+$w(\mu)=\int\ee^{\ii u}\,\mu(\dd u,\dd z)$.
+For $S=P,Q$, write $w_t=w(\mu S_t)$. It\^o's formula gives
+\[
+ 2w'_t=-w_t+\int \ee^{\ii u}v(z)^2\,(\mu S_t)(\dd u,\dd z),
+ \qquad 2\frac{\dd}{\dd t}|w_t|\le -|w_t|+\delta
+ \quad(w_t\ne0).
+\]
+Set $\tau(\mu)=\inf\{t\ge0:|w(\mu P_t)|\le\ee^{-1/2}\}$.
+The differential inequality gives a strictly negative derivative
+bounded away from zero at and above the threshold. Thus the hitting
+time is finite, the crossing is strict and the sublevel set is
+invariant under both semigroups. As in \eqref{eq:threshold}, $\tau$
+is continuous and satisfies \eqref{eq:time}. Apply Lemma~\ref{lem:switch}.
+
+For every $(u,0)$ the wait is exactly one because under $P$,
+$w_t=\ee^{\ii u-t/2}$. Hence $K_1(0,\cdot)K_h$ is concentrated on
+$D=\R\times\{0\}$ for $0<h\le1$. The other law $K_{1+h}(0,\cdot)$
+uses $Q$ for time $h$ from $K_1(0,\cdot)$. Its mass on $D$ is
+zero by \eqref{eq:atomfree} applied to the scalar passage law at
+time $\lambda^2h$.
+\end{proof}
+
+In particular, for $\omega(r)=r^\alpha$, $0<\alpha\le1$, the threshold
+for planar unit fields is $1/2$, whereas it is $1$ for unit fields in
+dimension three. The example in dimension three extends to every
+higher dimension by adjoining constant coordinates. In that extension
+one conditions on the full initial point in Lemma~\ref{lem:entrance}
+and uses the same test \eqref{eq:fourier} on $\{z=0\}$, integrating
+also over the extra coordinates.
+
+\section{Which initial laws does Chapman--Kolmogorov test?}\label{sec:mix}
+
+For an arbitrary flow \eqref{eq:flow} define
+\[
+ \mathcal R_K=\{K_r(x,\cdot):r\ge0,\ x\in\R^d\}.
+\]
+Substitution into \eqref{eq:flow} gives the exact equivalence
+\begin{equation}\label{eq:range}
+ \eqref{eq:ck}\quad\Longleftrightarrow\quad
+ F_t\nu=\nu K_t\quad\text{for all }t\ge0,\ \nu\in\mathcal R_K .
+\end{equation}
+There is no general reason for this set of laws to exhaust $\Prob$.
+This matters for the last assertion of \cite[Proposition~3.14]{RR}.
+Under extremality, measurability of the point kernels and
+\eqref{eq:ck}, that assertion includes a mixture identity for the
+selected \emph{path laws} from all initial measures. Its projection
+at time $t$ would imply \eqref{eq:mix}.
+
+\begin{proposition}\label{prop:nonlinear}
+For the coefficient \eqref{eq:sigma} with $I(\omega)<\infty$ there
+is a jointly weakly continuous extremal solution flow satisfying
+\eqref{eq:ck} and violating \eqref{eq:mix} for a measure supported
+on two points.
+\end{proposition}
+
+\begin{proof}
+Set $g(x)=1\wedge\dist(x,[-1,1])$. Since points outside $[-1,1]$
+are fixed and points inside stay inside, $G(\mu)=\mu(g)$ is invariant
+under both semigroups of Lemma~\ref{lem:natural}. Use
+\eqref{eq:threshold} with this $G$ and $\theta=1/8$. For each $x$,
+$g(x)f(x)=0$. Hence $\tau(\delta_x)=0$ for every $x$, and the point
+kernels are exactly the absorbing semigroup $Q$. This gives
+\eqref{eq:ck}. For $\mu=(\delta_0+\delta_2)/2$ we have
+$G(\mu)m_f(\mu)=1/4$, so $\tau(\mu)>0$. At every
+$0<t<\tau(\mu)$,
+\[
+ (F_t\mu)(\{0\})=0,\qquad
+ (\mu K_t)(\{0\})=\tfrac12.
+\]
+The first equality uses \eqref{eq:atomfree}, the second
+absorption under $Q$. Continuity and extremality follow from the
+same argument as for \eqref{eq:threshold}.
+\end{proof}
+
+Thus the arbitrary-initial-law mixture conclusion of
+\cite[Proposition~3.14]{RR} fails under its stated hypotheses when
+\eqref{eq:ck} is read as in \cite[Remark~2.7]{RR}. The point-start
+Markov assertion has a different status. We make the distinction
+precise below.
+
+\subsection{Affine dependence and continuity at point masses}
+\begin{proposition}\label{prop:affine}
+If $F_t$ is affine on finite mixtures and weakly continuous at
+every $\delta_x$ as a map on $\Prob$, then $F_t\mu=\mu K_t$ for
+all $\mu$. Continuity of $x\mapsto K_t(x,\cdot)$ alone does not
+suffice, even for an extremal flow preserving all countable mixtures
+and satisfying \eqref{eq:ck}.
+\end{proposition}
+
+\begin{proof}
+For $f\in C_b(\R^d)$ set $H(\nu)=(F_t\nu)(f)$ and
+$h(x)=H(\delta_x)$. Given $\eta>0$, every $x$ has an open
+neighbourhood $U_x$ such that $|H(\nu)-h(x)|<\eta$ whenever
+$\nu(U_x)=1$. Otherwise measures concentrated in shrinking balls
+would converge to $\delta_x$ and violate continuity. The same bound
+holds for $|h(y)-h(x)|$ on $U_x$. Cover a compact set of $\mu$-mass
+at least $1-\eta$ by finitely many such neighbourhoods and partition
+it into subordinate Borel pieces. Apply affinity to the normalized
+restrictions of $\mu$ to the pieces of positive mass and the
+remainder. This gives
+$|H(\mu)-\mu(h)|\le2\eta+2\|f\|_\infty\eta$, proving the identity.
+
+For the second assertion use $P,Q,D$ of Lemma~\ref{lem:entrance}.
+Write $\mu=\mu_{\rm a}+\mu_{\rm c}$ for the atomic and atomless
+parts of $\mu$ and set
+\begin{equation}\label{eq:atomic}
+ S_t\mu=\mu_{\rm a}Q_t+\mu_{\rm c}P_t .
+\end{equation}
+The map is Borel since $(\mu,x)\mapsto\mu(\{x\})$ is Borel and
+$\mu_{\rm a}(\dd x)=\ind_{\{\mu(\{x\})>0\}}\mu(\dd x)$.
+The splitting commutes with countable positive sums of finite
+total mass. Equation \eqref{eq:weak} holds by linearity. For $r>0$
+the restriction of $S_r\mu$ to $D$ is atomless by Brownian smoothing
+and absence of inflow. Off $D$ the two kernels coincide. Thus
+\[
+ S_t(S_r\mu)=(S_r\mu)P_t
+   =\mu_{\rm a}Q_{r+t}+\mu_{\rm c}P_{r+t},
+\]
+where $Q_rP_t=Q_{r+t}$ because $Q_r$ puts no mass on $D$.
+The point kernels of $S$ are $Q$ and are jointly weakly continuous.
+For any atomless probability $\mu$ on $D$, $S_t\mu$ stays on $D$
+and $\mu Q_t$ gives it zero mass for $t>0$.
+
+It remains to check extremality of \eqref{eq:atomic}. Fix a finite
+horizon $b>0$. Given a proper convex decomposition of its curve,
+superpose each component and mix the two path laws with the same
+weights. Under the mixture the events $\{Z_t=0\}$ decrease with $t$
+by \eqref{eq:ode}, and have constant probability $\mu_{\rm c}(D)$
+for $0<t\le b$. Thus almost surely a path starting on $D$ either
+leaves immediately or stays there throughout. For every bounded
+continuous $\varphi$,
+\[
+ \E[\varphi(X_0)\ind_{\{Z_b=0\}}]
+   =\lim_{t\downarrow0}\int_D\varphi\,\dd(S_t\mu)
+   =\int_D\varphi\,\dd\mu_{\rm c}.
+\]
+The last step uses Brownian continuity on $D$ and no inflow.
+The initial submeasure of the paths that stay is therefore
+$\mu$ restricted to $\{x\in D:\mu(\{x\})=0\}$. This determines the
+choice almost surely from $X_0$. Both component laws are absolutely
+continuous with respect to the mixture and have initial law $\mu$.
+They obey the same choice and coincide by Lemma~\ref{lem:entrance}.
+\end{proof}
+
+\subsection{The corresponding path laws}
+For completeness, we give the precise path-space implication. A
+lift of $F_\cdot\mu$ means a law on $C([0,\infty),\R^d)$ solving
+the martingale problem for $L$ with these time marginals. The
+uniqueness statement below is \cite[Proposition~3.12]{RR}. We include
+a short argument using a signed perturbation of the marginal curve,
+in the spirit of the martingale-law perturbations in
+\cite[Section~2]{Liu}.
+
+\begin{proposition}\label{prop:lift}
+For any jointly Borel extremal solution flow as above there is a
+unique lift $\Pp_\mu$ for each $\mu$. Write $\Pp_x=\Pp_{\delta_x}$.
+Then \eqref{eq:ck} is equivalent to the Markov property of the
+point-start family with transition kernels $K_t$. Moreover,
+\begin{equation}\label{eq:pathmix}
+ \Pp_\mu=\int \Pp_x\,\mu(\dd x)\quad\text{for every }\mu
+ \quad\Longleftrightarrow\quad \eqref{eq:mix}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Apply superposition on $[0,n]$ for each positive integer $n$,
+extending paths constantly after $n$. The initial law is fixed and,
+on each $[0,b]$, bounded coefficients give the uniform bound
+$\E|X_t-X_s|^4\le C_b|t-s|^2$. Tightness on compact time intervals
+and a diagonal limit give a lift on the half-line. The prescribed
+marginals and the martingale identities pass to the limit by bounded
+continuity, first against continuous functions of the past.
+
+Suppose two such lifts $P^1,P^2$ agree in their joint laws at
+$t_1<\cdots<t_n=r$. For a cylinder event $B$ at these times put
+$\eta^j_t(A)=P^j(B,X_t\in A)$ for $t\ge r$.
+These subprobability curves solve the linear equation from the same
+initial submeasure at $r$, by testing martingale increments against
+$\ind_B$. They have equal total mass and are each bounded by
+$\nu_t=F_t\mu$. Hence
+\[
+ \nu_t+(\eta^1_t-\eta^2_t),\qquad
+ \nu_t-(\eta^1_t-\eta^2_t)
+\]
+are weakly continuous probability solutions on $[r,\infty)$ from
+$\nu_r$. By \eqref{eq:flow} their midpoint is the selected curve
+$F_{t-r}\nu_r$. Extremality forces $\eta^1=\eta^2$.
+Induction from one-time marginals proves equality of all finite-dimensional
+laws, hence uniqueness.
+
+The map $x\mapsto\Pp_x$ is Borel. Indeed the graph is Borel by
+countable martingale tests and the prescribed marginals at rational
+times. The martingale tests use a countable $C^2$-dense family on
+compact supports, rational times and a countable determining algebra
+of past cylinders. The graph projects bijectively onto the state
+space, so the Borel inverse theorem applies.
+
+Assume \eqref{eq:ck}. At time $r$ concatenate the past under $\Pp_x$
+with the kernel $\Pp_{X_r}$. This preserves the martingale problem
+by conditioning and splitting increments at $r$. The new marginal
+at $r+t$ is $K_r(x,\cdot)K_t=K_{r+t}(x,\cdot)$. Uniqueness of the
+lift identifies the concatenation with $\Pp_x$, which gives the
+Markov property. The converse follows by conditioning. Finally
+$\int\Pp_x\,\mu(\dd x)$ solves the martingale problem with marginals
+$\mu K_t$. Under \eqref{eq:mix} uniqueness identifies this law with
+$\Pp_\mu$, and the reverse implication follows by projection.
+\end{proof}
+
+\urlstyle{same}
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{3pt}
+
+\bibitem{CR}
+Cox, A. M. G., and Robinson, B. A. (2023).
+SDEs with no strong solution arising from a problem of stochastic control.
+\emph{Electronic Journal of Probability} \textbf{28}, paper no.~104, 1--24.
+\mbox{\url{https://doi.org/10.1214/23-EJP995}}
+
+\bibitem{ES}
+Engelbert, H. J., and Schmidt, W. (1985).
+On solutions of one-dimensional stochastic differential equations without drift.
+\emph{Zeitschrift f\"ur Wahrscheinlichkeitstheorie und Verwandte Gebiete}
+\textbf{68}, 287--314.
+\mbox{\url{https://doi.org/10.1007/BF00532642}}
+
+\bibitem{Liu}
+Liu, Z. (2026). Initial information and the laws of solutions to stochastic differential equations. Zenodo. \mbox{\url{https://doi.org/10.5281/zenodo.25543974}}
+
+\bibitem{R}
+Rehmeier, M. (2022).
+Flow selections for (nonlinear) Fokker--Planck--Kolmogorov equations.
+\emph{Journal of Differential Equations} \textbf{328}, 105--132.
+\mbox{\url{https://doi.org/10.1016/j.jde.2022.04.036}}
+
+\bibitem{RR}
+Rehmeier, M., and R\"ockner, M. (2025).
+On nonlinear Markov processes in the sense of McKean.
+\emph{Journal of Theoretical Probability} \textbf{38}, article no.~60.
+\mbox{\url{https://doi.org/10.1007/s10959-025-01428-7}}
+
+\bibitem{T}
+Trevisan, D. (2016).
+Well-posedness of multidimensional diffusion processes with weakly
+differentiable coefficients.
+\emph{Electronic Journal of Probability} \textbf{21}, paper no.~22, 1--41.
+\mbox{\url{https://doi.org/10.1214/16-EJP4453}}
+
+\bibitem{YW}
+Yamada, T., and Watanabe, S. (1971).
+On the uniqueness of solutions of stochastic differential equations.
+\emph{Journal of Mathematics of Kyoto University} \textbf{11}, 155--167.
+\mbox{\url{https://doi.org/10.1215/kjm/1250523691}}
+
+\end{thebibliography}
+\end{document}
